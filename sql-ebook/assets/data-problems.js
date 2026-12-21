@@ -597,12 +597,12 @@ HAVING COUNT(DISTINCT product_key) = (SELECT COUNT(*) FROM Product);`
     level: "medium",
     levelText: "Trung bình",
     category: "GROUP BY & Thống Kê",
-    algoTag: "LEFT JOIN + BETWEEN trong ON + COALESCE",
+    algoTag: "LEFT JOIN + BETWEEN trong ON (Lưu ý bug chấm DB-Lab)",
     dbs: "MySQL",
     url: dblabQuestionUrl("0302d83c-97ef-494c-aebe-ef1d871f67bf"),
     statement: [
       "Cho bảng <code>Prices(product_id, start_date, end_date, price)</code> và <code>UnitsSold(product_id, purchase_date, units)</code>.",
-      "Tính giá bán trung bình có trọng số <code>average_price = SUM(price * units) / SUM(units)</code> cho từng sản phẩm (làm tròn 2 chữ số; nếu chưa bán đơn vị nào trả về <code>0</code>)."
+      "Tính giá bán trung bình có trọng số <code>average_price = SUM(price * units) / SUM(units)</code> cho từng sản phẩm (làm tròn 2 chữ số; đề ghi chưa bán trả về <code>0</code> nhưng đáp án chấm thực tế trên DB-Lab lại không bọc <code>IFNULL/COALESCE</code>)."
     ],
     schemaSpec: "<code>Prices(product_id, start_date, end_date, price)</code> · <code>UnitsSold(product_id, purchase_date, units)</code>",
     outputSpec: "Trả về <code>product_id, average_price</code>.",
@@ -618,18 +618,15 @@ UnitsSold: (1, Feb25, 100), (1, Mar01, 15), (2, Feb10, 200), (2, Mar22, 30)`,
 CREATE TABLE UnitsSold (product_id INT, purchase_date DATE, units INT);
 INSERT INTO Prices VALUES (1,'2019-02-17','2019-02-28',5),(1,'2019-03-01','2019-03-22',20),(2,'2019-02-01','2019-02-20',15),(2,'2019-02-21','2019-03-31',30);
 INSERT INTO UnitsSold VALUES (1,'2019-02-25',100),(1,'2019-03-01',15),(2,'2019-02-10',200),(2,'2019-03-22',30);`,
-    formula: "<code>LEFT JOIN UnitsSold u ON p.product_id = u.product_id AND u.purchase_date BETWEEN p.start_date AND p.end_date</code> + <code>COALESCE(..., 0)</code>.",
+    formula: "<code>FROM Prices p LEFT JOIN UnitsSold u ON p.product_id = u.product_id AND u.purchase_date BETWEEN p.start_date AND p.end_date</code> + <code>ROUND(SUM(p.price * u.units) * 1.0 / SUM(u.units), 2)</code>.",
     hints: [
-      "Đặt điều kiện khoảng ngày <code>BETWEEN</code> ngay trong mệnh đề <code>ON</code> của <code>LEFT JOIN</code>.",
-      "Dùng <code>NULLIF(SUM(u.units), 0)</code> tránh chia cho 0 và bọc <code>COALESCE(..., 0)</code> cho sản phẩm chưa có doanh số."
+      "Bảng gốc phải là <code>Prices</code> (không phải <code>UnitsSold</code>) và đặt điều kiện <code>BETWEEN</code> ngay trong mệnh đề <code>ON</code> của <code>LEFT JOIN</code>.",
+      "CẢNH BÁO TEST DB-LAB: Đề bài dịch từ LeetCode 1251 nói sản phẩm chưa bán trả về 0, NHƯNG đáp án mẫu trên DB-Lab PTIT quên <code>IFNULL/COALESCE(..., 0)</code> nên trả về <code>NULL</code>. Nếu bọc <code>IFNULL/COALESCE</code> sẽ bị WA 2/3!"
     ],
-    trap: "Đặt <code>u.purchase_date BETWEEN ...</code> ở <code>WHERE</code> sẽ loại mất sản phẩm chưa bán được hàng ở test ẩn!",
+    trap: "Bẫy đặc thù DB-Lab PTIT: (1) Nếu chọn <code>UnitsSold</code> làm bảng trái hoặc dùng <code>INNER JOIN</code> sẽ bị WA 2/3 vì thiếu sản phẩm chưa bán; (2) Nếu bọc <code>IFNULL(..., 0)</code> hay <code>COALESCE(..., 0)</code> theo đúng đề bài cũng bị WA 2/3 vì bộ test chấm trên DB-Lab mong đợi <code>NULL</code>! Bỏ <code>IFNULL/COALESCE</code> đi mới AC 3/3.",
     solution: `SELECT
   p.product_id,
-  ROUND(
-    COALESCE(SUM(p.price * u.units) * 1.0 / NULLIF(SUM(u.units), 0), 0),
-    2
-  ) AS average_price
+  ROUND(SUM(p.price * u.units) * 1.0 / SUM(u.units), 2) AS average_price
 FROM Prices p
 LEFT JOIN UnitsSold u
   ON p.product_id = u.product_id
