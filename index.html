@@ -42,20 +42,32 @@
   <header class="bg-[#f3efe1]/95 dark:bg-[#111c33]/95 backdrop-blur-md border-b border-[#d6ceb4] dark:border-blue-900/50 sticky top-0 z-30 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
       
-      <!-- Brand & Title (Unified Blue Shades) -->
-      <div class="flex items-center space-x-3">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center text-white font-extrabold text-lg shadow-md shadow-blue-600/25 ring-1 ring-blue-400/30">
-          DB
-        </div>
-        <div>
-          <div class="flex items-center gap-2">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-blue-700 dark:text-blue-300 bg-blue-600/10 dark:bg-blue-950/70 px-2 py-0.5 rounded-md border border-blue-600/25 dark:border-blue-800/80">PTIT - CSDL</span>
-            <span class="text-xs text-blue-600/75 dark:text-blue-300/70 font-medium">Luyện tập trắc nghiệm</span>
+      <!-- Brand & Title + Mode Tabs -->
+      <div class="flex items-center flex-wrap gap-3">
+        <div class="flex items-center space-x-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center text-white font-extrabold text-lg shadow-md shadow-blue-600/25 ring-1 ring-blue-400/30">
+            DB
           </div>
-          <h1 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-tight">
-            Hệ Thống Ôn Luyện Cơ Sở Dữ Liệu
-          </h1>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-blue-700 dark:text-blue-300 bg-blue-600/10 dark:bg-blue-950/70 px-2 py-0.5 rounded-md border border-blue-600/25 dark:border-blue-800/80">PTIT - CSDL</span>
+              <span class="text-xs text-blue-600/75 dark:text-blue-300/70 font-medium">Luyện tập &amp; E-Book</span>
+            </div>
+            <h1 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-tight">
+              Hệ Thống Ôn Luyện Cơ Sở Dữ Liệu
+            </h1>
+          </div>
         </div>
+
+        <!-- Tab Switcher: Trắc nghiệm | E-Book SQL -->
+        <nav class="flex items-center p-1 bg-[#e4dec9] dark:bg-blue-950/60 rounded-xl border border-[#d6ceb4] dark:border-blue-800/60" aria-label="Chuyển tab ôn tập CSDL">
+          <a href="./" class="px-2.5 py-1 text-xs font-bold rounded-lg bg-blue-600 text-white shadow-xs transition no-underline">
+            📝 Trắc nghiệm
+          </a>
+          <a href="sql-ebook/" class="px-2.5 py-1 text-xs font-semibold rounded-lg text-blue-800/85 dark:text-blue-200/85 hover:text-blue-950 dark:hover:text-white hover:bg-blue-600/10 transition no-underline">
+            📘 E-Book SQL
+          </a>
+        </nav>
       </div>
 
       <!-- Header Right: GitHub-style Search + Quick Controls -->

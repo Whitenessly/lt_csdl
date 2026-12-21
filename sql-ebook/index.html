@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SQL Thực Chiến & Cẩm Nang AC DB-Lab PTIT — E-Book Ôn Tập Toàn Diện</title>
+  <meta name="description" content="E-Book hướng dẫn code SQL từ con số 0 đến thực chiến DB-Lab PTIT: 8 chương SQL cốt lõi, 6 chuyên đề tránh WA/bẫy MySQL & SQL Server và 30 bài tập đặc trưng có sandbox chạy thử SQL ngay trên trình duyệt." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/themes/prism-tomorrow.min.css" />
+  <link rel="stylesheet" href="assets/styles.css?v=1" />
+</head>
+<body>
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="sidebarToggle" class="panel-toggle-btn active" aria-label="Đóng/Mở mục lục" title="Thu gọn / Mở rộng Menu mục lục (Ctrl + B)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+          <line x1="9" y1="3" x2="9" y2="21"></line>
+        </svg>
+        <span class="hide-sm">Mục lục</span>
+      </button>
+
+      <a href="#overview" class="brand">
+        <span class="brand-badge">SQL</span>
+        <div class="brand-text">
+          <span class="brand-title">SQL Thực Chiến · DB-Lab PTIT</span>
+          <span class="brand-sub">E-Book Cơ Bản → AC 91 Bài SQL</span>
+        </div>
+      </a>
+
+      <!-- Tab Switcher between Trắc nghiệm CSDL & E-Book SQL -->
+      <div class="track-switch" aria-label="Chuyển tab ôn tập CSDL">
+        <a href="../" class="track-pill">📝 Trắc nghiệm</a>
+        <a href="./" class="track-pill active">📘 E-Book SQL</a>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <button id="openSearchBtn" class="search-trigger" title="Tìm kiếm nhanh (Ctrl + K)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <span>Tìm kiếm kiến thức, mã bài SQL...</span>
+        <kbd>Ctrl K</kbd>
+      </button>
+
+      <button id="openRunnerBtn" class="runner-btn" aria-expanded="false" title="Thu gọn / Mở rộng khung chạy thử SQL">
+        <span>▶</span>
+        <span class="hide-sm">Chạy thử SQL</span>
+      </button>
+
+      <button id="themeToggle" class="icon-btn" aria-label="Đổi giao diện Sáng/Tối" title="Đổi giao diện Sáng/Tối">
+        <span id="themeIcon">☀️</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main 3-Column Push Workspace Layout: [Left Menu] | [Center Content] | [Right SQL Runner] -->
+  <div id="workspaceLayout" class="layout">
+    <!-- Left Collapsible Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Menu mục lục">
+      <div class="sidebar-inner">
+        <div class="progress-card">
+          <div class="progress-header">
+            <span>Tiến độ ôn tập SQL</span>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <strong id="progressLabel">0 / 44 (0%)</strong>
+              <button id="collapseSidebarInner" class="mini-collapse-btn" title="Thu gọn Menu (Ctrl + B)">«</button>
+            </div>
+          </div>
+          <div class="progress-bar-track">
+            <div id="progressBarFill" class="progress-bar-fill" style="width: 0%"></div>
+          </div>
+          <div class="progress-stats">
+            <span id="chapStat">0/8 chương</span>
+            <span>·</span>
+            <span id="guideStat">0/6 chuyên đề</span>
+            <span>·</span>
+            <span id="probStat">0/30 bài</span>
+          </div>
+        </div>
+
+        <nav id="tocNav" class="toc-nav" aria-label="Mục lục E-Book SQL">
+          <!-- Populated dynamically by app.js -->
+        </nav>
+
+        <div class="sidebar-footer">
+          <a href="https://db.ptit.edu.vn/exercise/sql/58ae8646-c598-4cb4-a41d-8a0e2e8357a2" target="_blank" rel="noopener noreferrer" class="ext-portal-link">
+            <span>🔗 Cổng chấm bài DB-Lab PTIT</span>
+            <span>↗</span>
+          </a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Center Reading & Interactive Content -->
+    <main id="mainContent" class="main-content">
+      <article id="viewContainer" class="view-container">
+        <!-- Rendered by app.js -->
+      </article>
+    </main>
+
+    <!-- Right Docked Collapsible SQL Sandbox Panel -->
+    <aside id="runnerDrawer" class="runner-panel collapsed" aria-label="Khung chạy thử SQL">
+      <div id="runnerResizer" class="panel-resizer" title="Kéo để thay đổi độ rộng khung chạy SQL"></div>
+      <div class="runner-inner">
+        <div class="runner-header">
+          <div class="runner-title">
+            <span class="status-dot" id="sqlStatusDot"></span>
+            <div>
+              <strong>SQL Sandbox (MySQL-Compat)</strong>
+              <div id="sqlStatusText" class="runner-sub">SQLite WebAssembly · Chạy trực tiếp</div>
+            </div>
+          </div>
+          <div class="runner-actions">
+            <button id="runCodeBtn" class="btn-primary btn-sm" title="Chạy câu lệnh SQL (Ctrl + Enter)">▶ Chạy SQL</button>
+            <button id="closeRunnerBtn" class="mini-collapse-btn" title="Thu gọn khung chạy SQL">»</button>
+          </div>
+        </div>
+
+        <div class="runner-body">
+          <div class="runner-field">
+            <div class="field-label-row">
+              <label for="runnerCode">Câu lệnh SQL của bạn (query.sql)</label>
+              <button id="resetRunnerBtn" class="text-btn">Ví dụ mặc định</button>
+            </div>
+            <textarea id="runnerCode" spellcheck="false"></textarea>
+          </div>
+
+          <div class="runner-split">
+            <div class="runner-field">
+              <div class="field-label-row">
+                <label for="runnerSchema">Khởi tạo bảng &amp; dữ liệu mẫu (Schema)</label>
+              </div>
+              <textarea id="runnerSchema" spellcheck="false" placeholder="CREATE TABLE ...; INSERT INTO ...;"></textarea>
+            </div>
+
+            <div class="runner-field">
+              <div class="field-label-row">
+                <label>Kết quả truy vấn (Output)</label>
+                <span id="runnerTimeBadge" class="time-badge"></span>
+              </div>
+              <div id="runnerOutputWrap" class="runner-output-wrap">
+                <pre id="runnerStdout" class="runner-output">Nhấn "▶ Chạy SQL" (hoặc Ctrl+Enter) để thực thi câu lệnh.</pre>
+              </div>
+              <div id="runnerExpectedBox" class="expected-box hidden">
+                <div class="expected-header">
+                  <span>Kết quả mẫu mong đợi:</span>
+                  <span id="runnerMatchBadge" class="match-badge"></span>
+                </div>
+                <pre id="runnerExpectedPre"></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Quick Search Modal (Ctrl + K) -->
+  <div id="searchModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-label="Tìm kiếm">
+    <div class="search-dialog">
+      <div class="search-input-wrap">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input id="globalSearchInput" type="text" placeholder="Nhập từ khóa: JOIN, GROUP BY, NULL, Error 1093, DENSE_RANK, SQL098, DEMO-032..." autocomplete="off" />
+        <button id="closeSearchBtn" class="kbd-btn">ESC</button>
+      </div>
+      <div id="searchResults" class="search-results"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden">Đã sao chép!</div>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/prism.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-sql.min.js"></script>
+  <script defer src="assets/data-chapters.js?v=1"></script>
+  <script defer src="assets/data-pitfalls.js?v=1"></script>
+  <script defer src="assets/data-problems.js?v=1"></script>
+  <script defer src="assets/app.js?v=1"></script>
+</body>
+</html>
