@@ -1,4 +1,7 @@
-const DBLAB_SQL_URL = "https://db.ptit.edu.vn/exercise/sql/58ae8646-c598-4cb4-a41d-8a0e2e8357a2";
+const DBLAB_COURSE_ID = "58ae8646-c598-4cb4-a41d-8a0e2e8357a2";
+const DBLAB_SQL_URL = `https://db.ptit.edu.vn/exercise/sql/${DBLAB_COURSE_ID}`;
+const dblabQuestionUrl = (qid) =>
+  `https://db.ptit.edu.vn/question-detail/${qid}?courseId=${DBLAB_COURSE_ID}&from=%2Fexercise%2Fsql%2F${DBLAB_COURSE_ID}`;
 
 window.SQL_EBOOK_PROBLEMS = [
   // ==================== 1. SELECT CƠ BẢN & LỌC DỮ LIỆU ====================
@@ -11,7 +14,7 @@ window.SQL_EBOOK_PROBLEMS = [
     category: "SELECT & Lọc WHERE",
     algoTag: "Lọc điều kiện AND trên ENUM",
     dbs: "MySQL · SQL Server",
-    url: DBLAB_SQL_URL,
+    url: dblabQuestionUrl("242cc8a1-17d1-49ef-9153-9b43f097d379"),
     statement: [
       "Cho bảng <code>Products(product_id, low_fats, recyclable)</code> trong đó <code>low_fats</code> và <code>recyclable</code> nhận giá trị <code>'Y'</code> hoặc <code>'N'</code>.",
       "Viết câu lệnh SQL tìm tất cả <code>product_id</code> của các sản phẩm vừa ít béo (<code>'Y'</code>) vừa có thể tái chế (<code>'Y'</code>)."
@@ -53,7 +56,7 @@ WHERE low_fats = 'Y' AND recyclable = 'Y';`
     category: "SELECT & Lọc WHERE",
     algoTag: "Lọc điều kiện OR (area / population)",
     dbs: "MySQL · SQL Server",
-    url: DBLAB_SQL_URL,
+    url: dblabQuestionUrl("5a948be2-3de7-4985-b94b-06d6db1c4163"),
     statement: [
       "Một quốc gia trong bảng <code>World</code> được coi là lớn nếu có diện tích ít nhất 3 triệu km² (<code>area &gt;= 3000000</code>) <strong>hoặc</strong> dân số ít nhất 25 triệu người (<code>population &gt;= 25000000</code>).",
       "Liệt kê <code>name</code>, <code>population</code> và <code>area</code> của các quốc gia lớn."
@@ -94,7 +97,7 @@ WHERE area >= 3000000 OR population >= 25000000;`
     category: "SELECT & Lọc WHERE",
     algoTag: "Bẫy NULL trong điều kiện !=",
     dbs: "MySQL · SQL Server",
-    url: DBLAB_SQL_URL,
+    url: dblabQuestionUrl("5f06da94-ad81-4241-80b3-4acad7cc6414"),
     statement: [
       "Cho bảng <code>Customer(id, name, referee_id)</code> lưu thông tin khách hàng và mã người giới thiệu (<code>referee_id</code> có thể <code>NULL</code>).",
       "Tìm tên (<code>name</code>) của tất cả khách hàng <strong>không được giới thiệu bởi khách hàng có id = 2</strong>."
@@ -140,7 +143,7 @@ WHERE referee_id != 2 OR referee_id IS NULL;`
     category: "SELECT & Lọc WHERE",
     algoTag: "Chia dư MOD(id,2) & ORDER BY DESC",
     dbs: "MySQL",
-    url: DBLAB_SQL_URL,
+    url: dblabQuestionUrl("f4818a0c-4b6e-4b52-804a-d29bab7f0b20"),
     statement: [
       "Cho bảng <code>Cinema(id, movie, description, rating)</code>.",
       "Liệt kê tất cả các bộ phim có <code>id</code> là <strong>số lẻ</strong> và mô tả <code>description</code> không phải là <code>'boring'</code>, sắp xếp theo <code>rating</code> giảm dần."
@@ -184,7 +187,7 @@ ORDER BY rating DESC;`
     category: "Hàm Chuỗi & Ngày Tháng",
     algoTag: "LEFT / SUBSTRING & Alias cột",
     dbs: "MySQL",
-    url: DBLAB_SQL_URL,
+    url: dblabQuestionUrl("2dce3ac9-4859-47db-b424-3ea9c58af5d6"),
     statement: [
       "Cho bảng <code>Class(dept, number, title)</code> lưu danh sách khóa học.",
       "Hãy liệt kê <code>dept</code>, <code>number</code> và tên khóa học được cắt gọn còn đúng <strong>12 ký tự đầu tiên</strong> với tên cột kết quả là <code>short_title</code>."
@@ -227,7 +230,7 @@ FROM Class;`
     category: "JOIN & Kết Bảng",
     algoTag: "LEFT JOIN giữ bản ghi NULL",
     dbs: "MySQL · SQL Server",
-    url: DBLAB_SQL_URL,
+    url: dblabQuestionUrl("5f64fb51-eea8-46ec-865d-97f3e992575b"),
     statement: [
       "Cho hai bảng <code>Employees(id, name)</code> và <code>EmployeeUNI(id, unique_id)</code>.",
       "Hiển thị <code>unique_id</code> và <code>name</code> của mỗi nhân viên. Nếu nhân viên chưa có <code>unique_id</code> thì hiển thị <code>NULL</code>."
@@ -268,7 +271,7 @@ LEFT JOIN EmployeeUNI u ON e.id = u.id;`
     category: "JOIN & Kết Bảng",
     algoTag: "SELF JOIN + DATEDIFF = 1",
     dbs: "MySQL · SQL Server",
-    url: DBLAB_SQL_URL,
+    url: dblabQuestionUrl("6381ce26-8c37-4b93-ae00-65825d844122"),
     statement: [
       "Cho bảng <code>Weather(id, recordDate, temperature)</code> lưu nhiệt độ từng ngày.",
       "Tìm tất cả <code>id</code> của các ngày có nhiệt độ <strong>cao hơn hẳn so với ngày hôm trước</strong> (cách đúng 1 ngày)."
@@ -313,7 +316,7 @@ WHERE w1.temperature > w2.temperature;`,
     category: "JOIN & Kết Bảng",
     algoTag: "SELF JOIN ghép cặp start/end + AVG",
     dbs: "MySQL · SQL Server",
-    url: DBLAB_SQL_URL,
+    url: dblabQuestionUrl("df5664b3-a36a-4078-92f2-e42a9edc4861"),
     statement: [
       "Cho bảng <code>Activity(machine_id, process_id, activity_type, timestamp)</code> trong đó mỗi tiến trình có đúng 1 dòng <code>'start'</code> và 1 dòng <code>'end'</code>.",
       "Tính thời gian trung bình hoàn thành một tiến trình của mỗi máy (<code>processing_time</code>), làm tròn đến <strong>3 chữ số thập phân</strong>."
@@ -362,7 +365,7 @@ GROUP BY a1.machine_id;`
     category: "JOIN & Kết Bảng",
     algoTag: "CROSS JOIN + LEFT JOIN + COUNT(col)",
     dbs: "MySQL",
-    url: DBLAB_SQL_URL,
+    url: dblabQuestionUrl("f1e0ae26-bb38-42d4-aa3d-356da7974fbf"),
     statement: [
       "Cho 3 bảng <code>Students(student_id, student_name)</code>, <code>Subjects(subject_name)</code> và <code>Examinations(student_id, subject_name)</code>.",
       "Đếm số lần mỗi học sinh tham dự kỳ thi của <strong>từng môn học</strong> (kể cả khi số lần bằng 0), sắp xếp theo <code>student_id</code> và <code>subject_name</code>."
@@ -416,7 +419,7 @@ ORDER BY st.student_id, sb.subject_name;`
     category: "JOIN & Kết Bảng",
     algoTag: "Anti-Join (LEFT JOIN + IS NULL)",
     dbs: "MySQL · SQL Server",
-    url: DBLAB_SQL_URL,
+    url: dblabQuestionUrl("96bcc914-ca04-457b-a0d2-c33a20633d05"),
     statement: [
       "Hệ thống bán hàng gồm 2 bảng <code>Customer(CustID, CustomerName)</code> và <code>SaleOrder(OrderID, CustID)</code>.",
       "Liệt kê <code>CustID</code> và <code>CustomerName</code> của những khách hàng <strong>chưa từng đặt bất kỳ đơn hàng nào</strong>."
@@ -458,7 +461,7 @@ ORDER BY c.CustID;`
     category: "Window & CTE",
     algoTag: "LAG/LEAD hoặc 3-way Self Join",
     dbs: "MySQL · SQL Server",
-    url: DBLAB_SQL_URL,
+    url: dblabQuestionUrl("6b3ec22e-7dde-46e1-83c3-0c44622faefe"),
     statement: [
       "Cho bảng <code>Logs(id, num)</code> với <code>id</code> tăng dần.",
       "Tìm tất cả các số <code>num</code> xuất hiện <strong>ít nhất 3 lần liên tiếp</strong>, trả về cột <code>ConsecutiveNums</code> theo thứ tự tăng dần."
@@ -510,7 +513,7 @@ ORDER BY ConsecutiveNums ASC;`
     category: "GROUP BY & Thống Kê",
     algoTag: "LEFT JOIN + Conditional AVG + ROUND",
     dbs: "MySQL",
-    url: DBLAB_SQL_URL,
+    url: dblabQuestionUrl("381fd68a-456e-4545-aa45-e2d4b322a82e"),
     statement: [
       "Cho bảng <code>Signups(user_id, time_stamp)</code> và <code>Confirmations(user_id, time_stamp, action)</code> với <code>action</code> nhận <code>'confirmed'</code> hoặc <code>'timeout'</code>.",
       "Tính tỷ lệ xác nhận (<code>confirmation_rate</code>) của <strong>mỗi người dùng</strong> (làm tròn 2 chữ số thập phân; người chưa gửi yêu cầu nào thì tỷ lệ là <code>0.00</code>)."
@@ -557,7 +560,7 @@ ORDER BY s.user_id;`
     category: "GROUP BY & Thống Kê",
     algoTag: "Phép chia quan hệ · HAVING COUNT(DISTINCT)",
     dbs: "MySQL",
-    url: DBLAB_SQL_URL,
+    url: dblabQuestionUrl("00315685-bcaa-444c-8100-2c8c34f88a45"),
     statement: [
       "Cho bảng <code>Customer(customer_id, product_key)</code> (có thể chứa dòng trùng) và bảng danh mục <code>Product(product_key)</code>.",
       "Liệt kê <code>customer_id</code> của những khách hàng đã mua <strong>tất cả các sản phẩm</strong> có trong bảng <code>Product</code>."
@@ -596,7 +599,7 @@ HAVING COUNT(DISTINCT product_key) = (SELECT COUNT(*) FROM Product);`
     category: "GROUP BY & Thống Kê",
     algoTag: "LEFT JOIN + BETWEEN trong ON + COALESCE",
     dbs: "MySQL",
-    url: DBLAB_SQL_URL,
+    url: dblabQuestionUrl("0302d83c-97ef-494c-aebe-ef1d871f67bf"),
     statement: [
       "Cho bảng <code>Prices(product_id, start_date, end_date, price)</code> và <code>UnitsSold(product_id, purchase_date, units)</code>.",
       "Tính giá bán trung bình có trọng số <code>average_price = SUM(price * units) / SUM(units)</code> cho từng sản phẩm (làm tròn 2 chữ số; nếu chưa bán đơn vị nào trả về <code>0</code>)."
@@ -642,7 +645,7 @@ GROUP BY p.product_id;`
     category: "Subquery & UNION",
     algoTag: "UNION ALL 2 truy vấn xếp hạng Top 1",
     dbs: "MySQL",
-    url: DBLAB_SQL_URL,
+    url: dblabQuestionUrl("16233627-ab8d-4757-9c9a-bec118308510"),
     statement: [
       "Cho 3 bảng <code>Movies(movie_id, title)</code>, <code>Users(user_id, name)</code> và <code>MovieRating(movie_id, user_id, rating, created_at)</code>.",
       "Trả về 1 cột <code>results</code> gồm đúng 2 dòng: (1) tên người dùng đánh giá nhiều phim nhất (hòa thì lấy tên nhỏ hơn theo thứ tự từ điển), và (2) tên bộ phim có điểm trung bình cao nhất trong <strong>tháng 02/2020</strong> (hòa thì lấy tên phim nhỏ hơn theo thứ tự từ điển)."
@@ -702,7 +705,7 @@ SELECT results FROM (
     category: "GROUP BY & Thống Kê",
     algoTag: "JOIN 3 bảng + Conditional Aggregation %",
     dbs: "MySQL",
-    url: DBLAB_SQL_URL,
+    url: dblabQuestionUrl("b577964b-107a-4ad1-8bf1-4e34cdb24dd5"),
     statement: [
       "Cho 3 bảng <code>companies(company_id, company_name)</code>, <code>departments(dept_id, dept_name, company_id)</code> và <code>employees(employee_id, employee_name, dept_id, gender)</code>.",
       "Xác định tỷ lệ phần trăm (khoảng 0–100) nhân viên <code>'Female'</code> và <code>'Male'</code> của từng công ty."
@@ -747,7 +750,7 @@ GROUP BY c.company_id, c.company_name;`
     category: "GROUP BY & Thống Kê",
     algoTag: "JOIN 4 bảng + Lọc ngày Q2 + SUM + LIMIT",
     dbs: "MySQL",
-    url: DBLAB_SQL_URL,
+    url: dblabQuestionUrl("cfc753dd-8a33-4ea1-8cb0-f4766c6c6695"),
     statement: [
       "Cho 4 bảng <code>region(id, name)</code>, <code>provider(id, name, region_id)</code>, <code>renewable_source(id, name, provider_id)</code> và <code>power_generation(id, date, source_id, power_generated)</code>.",
       "Xác định <strong>3 nhà cung cấp</strong> năng lượng gió (<code>'Wind'</code>) hàng đầu theo tổng sản lượng điện tạo ra tại khu vực <code>'Midwest'</code> trong Quý 2 năm 2021 (<code>2021-04-01</code> đến <code>2021-06-30</code>), sắp xếp giảm dần."
@@ -801,7 +804,7 @@ LIMIT 3;`
     category: "Subquery & UNION",
     algoTag: "CTE + UNION ALL + SUM + ORDER BY",
     dbs: "MySQL · SQL Server",
-    url: DBLAB_SQL_URL,
+    url: dblabQuestionUrl("dd1e86b2-e87c-4cb9-b5dc-3d9b9d703bd8"),
     statement: [
       "Cho 2 bảng doanh thu <code>OnlineOrder(OnlineID, OrderDate, City, Amount)</code> và <code>StoreOrder(StoreID, SaleDate, City, Amount)</code>.",
       "Tính tổng doanh thu (<code>TotalRevenue</code>) của mỗi thành phố (<code>City</code>) từ cả 2 kênh và sắp xếp theo <code>City</code> tăng dần."
@@ -846,7 +849,7 @@ ORDER BY City ASC;`
     category: "GROUP BY & Thống Kê",
     algoTag: "Conditional HAVING theo từng năm",
     dbs: "MySQL · SQL Server",
-    url: DBLAB_SQL_URL,
+    url: dblabQuestionUrl("21869b8f-93fb-401a-82de-fc3f6a47b063"),
     statement: [
       "Cho 3 bảng <code>Customer</code>, <code>SaleOrder</code> và <code>Payment</code>.",
       "Liệt kê <code>CustID, CustomerName</code> của những khách hàng có tổng tiền thanh toán thành công (<code>Status = 'PAID'</code>) đạt <strong>&gt;= 500 trong năm 2023</strong> VÀ <strong>&gt;= 500 trong năm 2024</strong>."
@@ -894,7 +897,7 @@ HAVING
     category: "DDL · CREATE & ALTER",
     algoTag: "CREATE TABLE + AUTO_INCREMENT + TIMESTAMP",
     dbs: "MySQL",
-    url: DBLAB_SQL_URL,
+    url: dblabQuestionUrl("b10573f0-6714-46e2-9522-6eb4fd063b25"),
     statement: [
       "Tạo bảng <code>products</code> gồm các cột: <code>product_id</code> (INT, tự động tăng, khóa chính), <code>product_name</code> (VARCHAR(255), NOT NULL), <code>category</code> (VARCHAR(100)), <code>price</code> (DECIMAL(10,2)), <code>stock_quantity</code> (INT), <code>created_at</code> (TIMESTAMP, mặc định là thời gian hiện tại)."
     ],
@@ -933,7 +936,7 @@ SELECT product_id, product_name, category, price, stock_quantity FROM products;`
     category: "DDL · CREATE & ALTER",
     algoTag: "CREATE TABLE + FOREIGN KEY REFERENCES",
     dbs: "MySQL · SQL Server",
-    url: DBLAB_SQL_URL,
+    url: dblabQuestionUrl("e91d40fc-c564-4a91-9eeb-969aa9beceeb"),
     statement: [
       "Trong CSDL đã có sẵn 2 bảng <code>Students(student_id PK, ...)</code> và <code>Courses(course_id PK, ...)</code>.",
       "Tạo bảng <code>Enrollments</code> gồm: <code>enrollment_id</code> (INT, PK), <code>student_id</code> (INT, FK tham chiếu <code>Students</code>), <code>course_id</code> (INT, FK tham chiếu <code>Courses</code>), <code>enrollment_date</code> (DATE)."
@@ -977,7 +980,7 @@ SELECT * FROM Enrollments;`,
     category: "DDL · CREATE & ALTER",
     algoTag: "Composite Primary Key (N–N)",
     dbs: "MySQL",
-    url: DBLAB_SQL_URL,
+    url: dblabQuestionUrl("d11eb0f8-9a15-4d70-88b2-07d6ac680088"),
     statement: [
       "Đã có sẵn 2 bảng <code>STUDENT(SID PK, FullName)</code> và <code>COURSE(CID PK, Title)</code>.",
       "Tạo bảng <code>ENROLL(SID, CID, EnrollmentDate)</code> với cả 3 cột đều <code>NOT NULL</code>, <strong>khóa chính kép</strong> <code>(SID, CID)</code> và 2 khóa ngoại tham chiếu <code>STUDENT(SID)</code>, <code>COURSE(CID)</code>."
@@ -1021,7 +1024,7 @@ SELECT * FROM ENROLL;`,
     category: "DDL · CREATE & ALTER",
     algoTag: "ALTER TABLE MODIFY COLUMN",
     dbs: "MySQL",
-    url: DBLAB_SQL_URL,
+    url: dblabQuestionUrl("23289965-0b9a-43af-80f0-a469dbd9ad89"),
     statement: [
       "Bảng <code>party_guests</code> hiện có 2 cột bị sai kiểu dữ liệu: <code>age VARCHAR(3)</code> và <code>drinks_count VARCHAR(5)</code>.",
       "Dùng câu lệnh <code>ALTER TABLE</code> để đổi kiểu dữ liệu của cả 2 cột sang <code>INT</code>."
@@ -1052,7 +1055,7 @@ drinks_count: VARCHAR(5) -> INT`,
     category: "DDL · CREATE & ALTER",
     algoTag: "ALTER TABLE: PK + AUTO_INCREMENT + ADD COLUMN",
     dbs: "MySQL",
-    url: DBLAB_SQL_URL,
+    url: dblabQuestionUrl("4f9b616f-639b-4158-bf16-20e32fdaea29"),
     statement: [
       "Bảng <code>Students(student_id INT, full_name VARCHAR(255), email VARCHAR(255), birth_date VARCHAR(20), phone VARCHAR(50))</code> chưa có khóa chính và bị sai kiểu.",
       "Hãy chỉnh sửa bảng: (1) đặt <code>student_id</code> là <code>PRIMARY KEY, NOT NULL, AUTO_INCREMENT</code>; (2) đổi <code>birth_date</code> sang <code>DATE</code>; (3) đặt <code>email</code> và <code>phone</code> là <code>NOT NULL</code>; (4) thêm cột <code>created_at DATETIME DEFAULT CURRENT_TIMESTAMP</code>."
@@ -1088,7 +1091,7 @@ drinks_count: VARCHAR(5) -> INT`,
     category: "DML · INSERT, UPDATE, DELETE",
     algoTag: "INSERT INTO ... SELECT ... WHERE",
     dbs: "MySQL · SQL Server",
-    url: DBLAB_SQL_URL,
+    url: dblabQuestionUrl("7f89b2e4-04e2-4f01-b235-153ce0f6b941"),
     statement: [
       "Cho bảng <code>STUDENT(SID, FullName, Graduated)</code> (<code>Graduated = 1</code> là đã tốt nghiệp) và bảng <code>ALUMNI(SID, FullName)</code>.",
       "Thêm vào bảng <code>ALUMNI</code> tất cả sinh viên đã tốt nghiệp từ bảng <code>STUDENT</code>."
@@ -1126,7 +1129,7 @@ WHERE Graduated = 1;`
     category: "DML · INSERT, UPDATE, DELETE",
     algoTag: "INSERT INTO ... SELECT + JOIN + GROUP BY + HAVING",
     dbs: "MySQL · SQL Server",
-    url: DBLAB_SQL_URL,
+    url: dblabQuestionUrl("f9f1b77b-91fb-47d3-9e00-324b802f4d89"),
     statement: [
       "Cho 3 bảng <code>Customer(CustID, CustomerName, City)</code>, <code>SaleOrder(OrderID, CustID, OrderDate, TotalAmount)</code> và <code>VipCustomer(CustID, CustomerName, City, TotalSpent2024)</code>.",
       "Chèn vào <code>VipCustomer</code> những khách hàng có tổng tiền đơn hàng trong <strong>năm 2024</strong> lớn hơn hoặc bằng <strong>2000</strong>."
@@ -1173,7 +1176,7 @@ HAVING SUM(o.TotalAmount) >= 2000;`
     category: "DML · INSERT, UPDATE, DELETE",
     algoTag: "UPDATE ... WHERE IN (Subquery GROUP BY)",
     dbs: "MySQL",
-    url: DBLAB_SQL_URL,
+    url: dblabQuestionUrl("76f0a73d-f6ad-47c2-80a3-7f069df42856"),
     statement: [
       "Cho bảng <code>EMPLOYEE(EmpID, FullName, Dept, Salary)</code> và <code>SALEORDER(OrderID, EmpID, TotalAmount, Status)</code>.",
       "Tăng lương <strong>10%</strong> cho các nhân viên có tổng doanh số các đơn hàng đã hoàn tất (<code>Status = 'COMPLETED'</code>) <strong>lớn hơn 50000</strong>. Các nhân viên khác giữ nguyên."
@@ -1218,7 +1221,7 @@ WHERE EmpID IN (
     category: "DML · INSERT, UPDATE, DELETE",
     algoTag: "UPDATE + CTE + DENSE_RANK (xét đồng hạng)",
     dbs: "MySQL · SQL Server",
-    url: DBLAB_SQL_URL,
+    url: dblabQuestionUrl("0113b463-c4cc-4bce-9981-2c3a6aca1779"),
     statement: [
       "Cho 3 bảng <code>Customer(CustID, CustomerName, City, Tier)</code>, <code>SaleOrder(OrderID, CustID, OrderDate)</code> và <code>Payment(PaymentID, OrderID, Amount, Status)</code>.",
       "Cập nhật <code>Tier = 'TOP_CITY'</code> cho tất cả khách hàng có tổng tiền thanh toán thành công (<code>Status = 'PAID'</code>) <strong>cao nhất trong thành phố của họ</strong> (nếu hòa nhau thì cập nhật tất cả những khách đồng hạng 1)."
@@ -1277,7 +1280,7 @@ WHERE CustID IN (
     category: "DML · INSERT, UPDATE, DELETE",
     algoTag: "DELETE Self-Join tránh MySQL Error 1093",
     dbs: "MySQL · SQL Server",
-    url: DBLAB_SQL_URL,
+    url: dblabQuestionUrl("c30da897-442d-445e-9153-3f0818862286"),
     statement: [
       "Cho bảng <code>Person(id, email)</code>.",
       "Viết câu lệnh <code>DELETE</code> để xóa tất cả các dòng có <code>email</code> trùng lặp, chỉ giữ lại <strong>1 dòng duy nhất có <code>id</code> nhỏ nhất</strong> cho mỗi email."
@@ -1325,7 +1328,7 @@ WHERE id NOT IN (
     category: "DML · INSERT, UPDATE, DELETE",
     algoTag: "DELETE ... WHERE NOT EXISTS",
     dbs: "MySQL",
-    url: DBLAB_SQL_URL,
+    url: dblabQuestionUrl("242b82d1-87fc-48a1-b4af-f3fd8f6d6d3b"),
     statement: [
       "Cho 2 bảng <code>CUSTOMER(CustID, CustomerName)</code> và <code>SALEORDER(OrderID, CustID)</code>.",
       "Xóa khỏi bảng <code>CUSTOMER</code> tất cả các khách hàng <strong>không có bất kỳ đơn hàng nào</strong> trong <code>SALEORDER</code>."

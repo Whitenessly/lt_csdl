@@ -711,7 +711,7 @@
               ${isSolved ? "✔ Đã hiểu / AC" : "○ Đánh dấu AC"}
             </button>
             <a href="${escapeHtml(p.url || "https://db.ptit.edu.vn/exercise/sql/58ae8646-c598-4cb4-a41d-8a0e2e8357a2")}" target="_blank" rel="noopener noreferrer" class="ptit-submit-link">
-              <span>🚀 Mở DB-Lab PTIT</span>
+              <span>🚀 Nộp thử trên DB-Lab</span>
               <span>↗</span>
             </a>
           </div>
