@@ -277,22 +277,84 @@ body {
   transform: scale(1.03);
 }
 
-/* KaTeX overflow safety */
+/* KaTeX wrapping & zero-scrollbar safety (desktop & mobile) */
 .question-content .ql-formula,
-.option-text .ql-formula {
-  display: inline-block;
+.option-text .ql-formula,
+.explanation-content .ql-formula {
+  display: inline;
   max-width: 100%;
-  overflow-x: auto;
-  vertical-align: middle;
+  overflow: visible;
+  vertical-align: baseline;
+}
+
+.question-content .katex,
+.option-text .katex,
+.explanation-content .katex {
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.65;
+  max-width: 100%;
+}
+
+.question-content .katex-html,
+.option-text .katex-html,
+.explanation-content .katex-html {
+  white-space: normal;
+}
+
+.question-content .katex .base,
+.option-text .katex .base,
+.explanation-content .katex .base {
+  display: inline;
+  white-space: normal;
+}
+
+/* Keep math symbols attached to their subscripts/superscripts (e.g. σ_{...}, π_{...}) */
+.question-content .katex .mord:has(> .msupsub),
+.option-text .katex .mord:has(> .msupsub),
+.explanation-content .katex .mord:has(> .msupsub) {
+  display: inline-block;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.question-content .katex-display,
+.option-text .katex-display,
+.explanation-content .katex-display {
+  overflow: visible;
+  max-width: 100%;
 }
 
 .option-text {
   min-width: 0;
+  overflow: visible;
   overflow-wrap: anywhere;
 }
 
 .explanation-content .katex {
   font-size: 1.02em;
+}
+
+@media (max-width: 640px) {
+  .question-content .katex,
+  .option-text .katex,
+  .explanation-content .katex {
+    font-size: 0.94em;
+    line-height: 1.7;
+  }
+
+  .option-label {
+    padding: 10px 12px;
+    flex-wrap: wrap;
+  }
+
+  .option-label .option-status {
+    flex-basis: 100%;
+    margin-left: 2.5rem;
+    margin-top: 6px;
+    padding-left: 0;
+  }
 }
 
 /* Question Option States */
