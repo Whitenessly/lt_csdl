@@ -9,6 +9,33 @@
  * - Hỗ trợ công thức toán học KaTeX và phóng to sơ đồ ERD (Lightbox)
  */
 
+// Bộ 124 câu hỏi đặc trưng tinh gọn — phủ trọn kiến thức, cách hỏi & 3 mức độ (Dễ / Trung bình / Khó) của cả 3 chương
+const FEATURED_QUESTION_NUMBERS = new Set([
+  // Chương 2 (39 câu): Mô hình quan hệ, Ràng buộc & Đại số quan hệ
+  567, 83, 114,
+  476, 477, 478, 479, 480, 482, 483, 484, 485, 486, 493, 497,
+  36, 66, 97, 217, 308,
+  37, 38, 67, 96, 98, 126, 129, 157, 216,
+  40, 69, 70, 99, 100, 128, 158, 218, 246, 276,
+
+  // Chương 3 (46 câu): Bao đóng, Suy diễn FD, Phủ tối thiểu, Khóa, Dạng chuẩn & Phân rã
+  26, 27, 28, 30, 32, 63,
+  31, 59, 369, 418, 425,
+  34, 64, 212, 350, 60, 33, 35, 274,
+  2, 1, 17, 4, 8, 12, 71, 250, 507,
+  44, 3, 20, 45, 74, 5, 14, 509, 163, 223, 282,
+  75, 104, 105, 254, 313,
+  85, 231,
+
+  // Chương 4 (39 câu): Ký hiệu ERD, Thuộc tính, Thực thể yếu, Quan hệ 1-1/1-N/N-N/Tam phân/Đệ quy, Ảnh ERD & EER
+  386, 113, 387, 392, 323, 53, 138,
+  389, 24, 23,
+  396, 84, 203, 321, 342, 546, 542, 328, 325, 322, 50, 80,
+  21, 22, 141, 112, 202,
+  46, 554, 48, 106, 107, 333, 166, 137, 49, 355,
+  539, 144
+]);
+
 const STORAGE_KEYS = {
   ANSWERS: 'ptit_db_answers_v1',
   FLAGGED: 'ptit_db_bookmarks_v1',
@@ -199,6 +226,7 @@ async function loadAllQuestions() {
     return {
       ...q,
       options,
+      isFeatured: FEATURED_QUESTION_NUMBERS.has(q.number),
       isBilingual: Boolean(bilingual),
       contentVi: bilingual ? bilingual.vi : q.content,
       contentEn: bilingual ? bilingual.en : q.content,
@@ -256,6 +284,9 @@ window.addEventListener('load', () => {
 
 function getQuestionsByGroup(group) {
   let list = state.allQuestions;
+  if (group === 'featured') {
+    return list.filter(q => q.isFeatured);
+  }
   if (group === 'unanswered') {
     return list.filter(q => state.userAnswers[q.id] === undefined);
   }
@@ -274,6 +305,7 @@ function getQuestionsByGroup(group) {
 function populateGroupFilterCounts() {
   if (!dom.groupSelect) return;
   const total = state.allQuestions.length;
+  const featured = getQuestionsByGroup('featured').length;
   const unanswered = getQuestionsByGroup('unanswered').length;
   const correct = getQuestionsByGroup('correct').length;
   const wrong = getQuestionsByGroup('wrong').length;
@@ -281,6 +313,7 @@ function populateGroupFilterCounts() {
 
   const labels = {
     all: `🌐 Tất cả câu hỏi (${total} câu)`,
+    featured: `⭐ Bộ câu hỏi đặc trưng (${featured} câu)`,
     unanswered: `⬜ Các câu chưa làm (${unanswered} câu)`,
     correct: `✅ Các câu trả lời đúng (${correct} câu)`,
     wrong: `↩️ Các câu làm sai cần luyện lại (${wrong} câu)`,
@@ -1635,6 +1668,7 @@ function createQuestionCardHtml(q, displayIdx) {
           ${showOrigNumber ? `<span class="px-2 py-1 text-xs font-mono font-semibold rounded-md bg-[#e4dec9] dark:bg-blue-950/80 text-slate-600 dark:text-slate-300 border border-[#cfc6ab] dark:border-blue-800/60" title="Số thứ tự gốc trong ngân hàng 567 câu">#${q.number}</span>` : ''}
           ${chapterBadge}
           ${diffBadge}
+          ${q.isFeatured ? '<span class="px-2 py-1 text-xs font-semibold rounded-md bg-blue-600/12 text-blue-700 dark:bg-blue-500/20 dark:text-blue-200 border border-blue-500/30" title="Câu hỏi đặc trưng trong bộ tinh gọn 124 câu">⭐ Đặc trưng</span>' : ''}
         </div>
         ${isList ? `
           <button type="button" onclick="toggleQuestionFlag('${q.id}')" class="text-xs font-semibold flex items-center px-2.5 py-1 rounded-md border transition shrink-0 ${isFlagged ? 'border-blue-500 bg-blue-600/10 text-blue-800 dark:bg-blue-900/50 dark:text-blue-200' : 'border-[#cfc6ab] dark:border-blue-800/70 text-blue-700/80 dark:text-blue-300/80 hover:bg-[#e5dfc9] dark:hover:bg-blue-900/30'}">
