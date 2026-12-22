@@ -520,8 +520,12 @@ function bindEvents() {
     });
   }
 
-  dom.viewPagedBtn.addEventListener('click', () => setViewType('paged'));
-  dom.viewListBtn.addEventListener('click', () => setViewType('list'));
+  if (dom.viewPagedBtn) {
+    dom.viewPagedBtn.addEventListener('click', () => setViewType('paged'));
+  }
+  if (dom.viewListBtn) {
+    dom.viewListBtn.addEventListener('click', () => setViewType('list'));
+  }
 
   // Nút đảo câu hỏi và đáp án (Fisher-Yates)
   dom.shuffleToggle.addEventListener('click', () => {
@@ -1018,14 +1022,22 @@ function initMobileSwipeNavigation() {
 function setViewType(type) {
   state.viewType = type;
   if (type === 'paged') {
-    dom.viewPagedBtn.className = 'px-2.5 py-1 text-xs font-semibold rounded-lg bg-blue-600 text-white shadow-xs transition';
-    dom.viewListBtn.className = 'px-2.5 py-1 text-xs font-medium rounded-lg text-blue-700/80 dark:text-blue-300/80 hover:text-blue-900 dark:hover:text-white transition';
+    if (dom.viewPagedBtn) {
+      dom.viewPagedBtn.className = 'px-2.5 py-1 text-xs font-semibold rounded-lg bg-blue-600 text-white shadow-xs transition';
+    }
+    if (dom.viewListBtn) {
+      dom.viewListBtn.className = 'px-2.5 py-1 text-xs font-medium rounded-lg text-blue-700/80 dark:text-blue-300/80 hover:text-blue-900 dark:hover:text-white transition';
+    }
     dom.pagedControls.classList.remove('hidden');
     renderApp();
     scrollToQuestion(false);
   } else {
-    dom.viewListBtn.className = 'px-2.5 py-1 text-xs font-semibold rounded-lg bg-blue-600 text-white shadow-xs transition';
-    dom.viewPagedBtn.className = 'px-2.5 py-1 text-xs font-medium rounded-lg text-blue-700/80 dark:text-blue-300/80 hover:text-blue-900 dark:hover:text-white transition';
+    if (dom.viewListBtn) {
+      dom.viewListBtn.className = 'px-2.5 py-1 text-xs font-semibold rounded-lg bg-blue-600 text-white shadow-xs transition';
+    }
+    if (dom.viewPagedBtn) {
+      dom.viewPagedBtn.className = 'px-2.5 py-1 text-xs font-medium rounded-lg text-blue-700/80 dark:text-blue-300/80 hover:text-blue-900 dark:hover:text-white transition';
+    }
     dom.pagedControls.classList.add('hidden');
     renderApp();
   }
