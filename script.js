@@ -13,7 +13,8 @@ const STORAGE_KEYS = {
   ANSWERS: 'ptit_db_answers_v1',
   FLAGGED: 'ptit_db_bookmarks_v1',
   THEME: 'csdl_quiz_theme',
-  ANSWER_MODE: 'csdl_answer_mode'
+  ANSWER_MODE: 'csdl_answer_mode',
+  QUESTION_LANG: 'csdl_question_lang'
 };
 
 const state = {
@@ -28,6 +29,7 @@ const state = {
   userAnswers: {},         // { [qId]: optionId }
   pendingAnswers: {},      // { [qId]: optionId } (chỉ dùng khi answerMode === 'confirm')
   answerMode: 'instant',   // 'instant' | 'confirm'
+  questionLang: 'vi',      // 'vi' | 'en' (cho các câu song ngữ Anh - Việt)
   flaggedQuestions: new Set(),
   isDark: false,
   shuffleQuestions: false,
@@ -117,6 +119,59 @@ function extractSearchableText(htmlStr) {
   return `${stripped} ${dataValues.join(' ')}`.toLowerCase();
 }
 
+// Tách đề song ngữ Anh - Việt dạng "<English> ( <Tiếng Việt> )" và vẫn giữ nguyên ảnh ERD nếu có
+const VI_DIACRITIC_RE = /[àáảãạăằắẳẵặâầấẩẫậèéẻẽẹêềếểễệìíỉĩịòóỏõọôồốổỗộơờớởỡợùúủũụưừứửữựỳýỷỹỵđÀÁẢÃẠĂẰẮẲẴẶÂẦẤẨẪẬÈÉẺẼẸÊỀẾỂỄỆÌÍỈĨỊÒÓỎÕỌÔỒỐỔỖỘƠỜỚỞỠỢÙÚỦŨỤƯỪỨỬỮỰỲÝỶỸỴĐ]/;
+
+function splitBilingualQuestionContent(htmlStr) {
+  if (!htmlStr || !VI_DIACRITIC_RE.test(htmlStr) || /ql-formula|katex/i.test(htmlStr)) {
+    return null;
+  }
+
+  const imgs = [];
+  const withoutImgs = htmlStr.replace(/<img\b[^>]*>/gi, (match) => {
+    imgs.push(match);
+    return '';
+  });
+
+  const plainText = withoutImgs
+    .replace(/<\/p>\s*<p[^>]*>/gi, ' ')
+    .replace(/<br\s*\/?>/gi, ' ')
+    .replace(/<[^>]+>/g, '')
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  if (!plainText.endsWith(')')) return null;
+
+  // Đi ngược từ dấu ')' cuối cùng để tìm đúng dấu '(' tương ứng (an toàn với ngoặc lồng như R(A,B,C), (AB)+)
+  let depth = 0;
+  let openIdx = -1;
+  for (let i = plainText.length - 1; i >= 0; i--) {
+    const ch = plainText[i];
+    if (ch === ')') depth++;
+    else if (ch === '(') {
+      depth--;
+      if (depth === 0) {
+        openIdx = i;
+        break;
+      }
+    }
+  }
+  if (openIdx <= 10) return null;
+
+  const enPart = plainText.slice(0, openIdx).trim();
+  const viPart = plainText.slice(openIdx + 1, -1).trim();
+
+  if (VI_DIACRITIC_RE.test(enPart) || !VI_DIACRITIC_RE.test(viPart)) return null;
+  if (enPart.length < 15 || viPart.length < 15) return null;
+
+  const imgHtml = imgs.length ? `<p>${imgs.join('')}</p>` : '';
+  return {
+    en: `<p>${enPart}</p>${imgHtml}`,
+    vi: `<p>${viPart}</p>${imgHtml}`
+  };
+}
+
 // Chuẩn hóa danh sách câu hỏi từ window.QUESTIONS_DATA hoặc questions.json
 async function loadAllQuestions() {
   let rawQuestions = Array.isArray(window.QUESTIONS_DATA) ? window.QUESTIONS_DATA : [];
@@ -139,10 +194,14 @@ async function loadAllQuestions() {
     const explSearch = (q.explanation || '').toLowerCase();
     const chapSearch = (q.chapterName || '').toLowerCase();
     const diffSearch = (q.difficulty || '').toLowerCase();
+    const bilingual = splitBilingualQuestionContent(q.content);
 
     return {
       ...q,
       options,
+      isBilingual: Boolean(bilingual),
+      contentVi: bilingual ? bilingual.vi : q.content,
+      contentEn: bilingual ? bilingual.en : q.content,
       _searchText: `#${q.number} câu ${q.number} ${contentSearch} ${optionsSearch} ${explSearch} ${chapSearch} ${diffSearch}`
     };
   });
@@ -177,6 +236,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   initDom();
   loadSavedTheme();
   loadSavedAnswerMode();
+  loadSavedQuestionLang();
   await loadAllQuestions();
   loadSavedState();
   populateGroupFilterCounts();
@@ -574,6 +634,14 @@ function bindEvents() {
       btn.addEventListener('click', () => {
         const mode = btn.getAttribute('data-answer-mode');
         setAnswerMode(mode);
+        closeSettingsPanel();
+      });
+    });
+
+    dom.settingsPanel.querySelectorAll('.lang-mode-option').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const lang = btn.getAttribute('data-question-lang');
+        setQuestionLang(lang);
         closeSettingsPanel();
       });
     });
@@ -1097,6 +1165,28 @@ function setAnswerMode(mode) {
   renderApp();
 }
 
+// Quản lý cài đặt ngôn ngữ đề bài song ngữ ('vi' | 'en')
+function loadSavedQuestionLang() {
+  const saved = localStorage.getItem(STORAGE_KEYS.QUESTION_LANG);
+  state.questionLang = saved === 'en' ? 'en' : 'vi';
+}
+
+function setQuestionLang(lang) {
+  const normalized = lang === 'en' ? 'en' : 'vi';
+  if (state.questionLang === normalized) {
+    updateSettingsUI();
+    return;
+  }
+  state.questionLang = normalized;
+  try {
+    localStorage.setItem(STORAGE_KEYS.QUESTION_LANG, normalized);
+  } catch (e) {
+    console.error('Failed to save question language', e);
+  }
+  updateSettingsUI();
+  renderApp();
+}
+
 function toggleSettingsPanel() {
   if (!dom.settingsPanel || !dom.settingsBtn) return;
   const willOpen = dom.settingsPanel.classList.contains('hidden');
@@ -1112,14 +1202,20 @@ function closeSettingsPanel() {
 
 function updateSettingsUI() {
   document.documentElement.setAttribute('data-answer-mode', state.answerMode);
+  document.documentElement.setAttribute('data-question-lang', state.questionLang);
   if (dom.settingsPanel) {
     dom.settingsPanel.querySelectorAll('.answer-mode-option').forEach(btn => {
       const isMatch = btn.getAttribute('data-answer-mode') === state.answerMode;
       btn.classList.toggle('is-active', isMatch);
     });
+    dom.settingsPanel.querySelectorAll('.lang-mode-option').forEach(btn => {
+      const isMatch = btn.getAttribute('data-question-lang') === state.questionLang;
+      btn.classList.toggle('is-active', isMatch);
+    });
   }
   if (dom.settingsActiveDot) {
-    dom.settingsActiveDot.classList.toggle('hidden', state.answerMode !== 'confirm');
+    const hasCustomSetting = state.answerMode !== 'instant' || state.questionLang !== 'vi';
+    dom.settingsActiveDot.classList.toggle('hidden', !hasCustomSetting);
   }
   if (dom.confirmShortcutHint) {
     dom.confirmShortcutHint.classList.toggle('hidden', state.answerMode !== 'confirm');
@@ -1525,7 +1621,10 @@ function createQuestionCardHtml(q, displayIdx) {
 
   const chapterBadge = getChapterBadge(q);
   const diffBadge = getDifficultyBadge(q.difficulty);
-  const contentHtml = enhanceQuestionContentHtml(q.content);
+  const displayRawContent = q.isBilingual
+    ? (state.questionLang === 'en' ? q.contentEn : q.contentVi)
+    : q.content;
+  const contentHtml = enhanceQuestionContentHtml(displayRawContent);
   const showOrigNumber = (displayIdx + 1) !== q.number;
 
   return `

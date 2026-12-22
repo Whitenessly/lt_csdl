@@ -34,7 +34,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
-  <link rel="stylesheet" href="style.css?v=4.1">
+  <link rel="stylesheet" href="style.css?v=4.2">
 </head>
 <body class="bg-[#eae5d2] dark:bg-[#0b1120] text-slate-800 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
 
@@ -110,7 +110,7 @@
 
         <!-- Settings Button & Popover -->
         <div class="relative shrink-0" id="settingsWrapper">
-          <button id="settingsBtn" type="button" title="Cài đặt kiểu chọn đáp án" aria-haspopup="true" aria-expanded="false" class="relative p-2 rounded-xl border border-[#d6ceb4] dark:border-blue-800/70 hover:bg-[#e4dec9] dark:hover:bg-blue-900/40 text-blue-700 dark:text-blue-300 transition">
+          <button id="settingsBtn" type="button" title="Cài đặt hiển thị &amp; chọn đáp án" aria-haspopup="true" aria-expanded="false" class="relative p-2 rounded-xl border border-[#d6ceb4] dark:border-blue-800/70 hover:bg-[#e4dec9] dark:hover:bg-blue-900/40 text-blue-700 dark:text-blue-300 transition">
             <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
@@ -119,19 +119,41 @@
           </button>
 
           <!-- Settings Popover Menu -->
-          <div id="settingsPanel" class="hidden absolute right-0 mt-2 w-80 bg-[#f3efe1] dark:bg-[#111c33] rounded-2xl border border-[#d6ceb4] dark:border-blue-800/80 shadow-xl shadow-slate-900/15 dark:shadow-black/40 p-4 z-50 fade-in">
+          <div id="settingsPanel" class="hidden absolute right-0 mt-2 w-80 max-w-[calc(100vw-2rem)] bg-[#f3efe1] dark:bg-[#111c33] rounded-2xl border border-[#d6ceb4] dark:border-blue-800/80 shadow-xl shadow-slate-900/15 dark:shadow-black/40 p-4 z-50 fade-in">
             <div class="flex items-center justify-between pb-2.5 mb-3 border-b border-[#dcd5bf] dark:border-blue-900/60">
               <div class="flex items-center gap-2">
                 <svg class="w-4 h-4 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/>
                 </svg>
-                <span class="text-sm font-bold text-slate-900 dark:text-white">Cài đặt chọn đáp án</span>
+                <span class="text-sm font-bold text-slate-900 dark:text-white">Cài đặt</span>
               </div>
               <button id="closeSettingsBtn" type="button" class="p-1 rounded-lg text-slate-500 hover:text-blue-700 dark:text-slate-400 dark:hover:text-blue-300 transition" title="Đóng">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
               </button>
             </div>
 
+            <!-- Section 1: Question Language -->
+            <div class="mb-3.5 pb-3.5 border-b border-[#dcd5bf] dark:border-blue-900/60">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-blue-800/80 dark:text-blue-300/80 mb-2">
+                Ngôn ngữ đề bài (câu song ngữ)
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <button type="button" data-question-lang="vi" class="lang-mode-option px-3 py-2 rounded-xl border-2 text-xs font-bold transition flex items-center justify-center gap-1.5">
+                  <span>Tiếng Việt</span>
+                </button>
+                <button type="button" data-question-lang="en" class="lang-mode-option px-3 py-2 rounded-xl border-2 text-xs font-bold transition flex items-center justify-center gap-1.5">
+                  <span>Tiếng Anh</span>
+                </button>
+              </div>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1.5 leading-snug">
+                Áp dụng cho các câu có cả bản tiếng Anh và tiếng Việt (mặc định: Tiếng Việt).
+              </p>
+            </div>
+
+            <!-- Section 2: Answer Selection Mode -->
+            <div class="text-[11px] font-bold uppercase tracking-wider text-blue-800/80 dark:text-blue-300/80 mb-2">
+              Kiểu chọn đáp án
+            </div>
             <div class="space-y-2.5">
               <!-- Option 1: Instant -->
               <button type="button" data-answer-mode="instant" class="answer-mode-option w-full text-left p-3 rounded-xl border-2 transition flex items-start gap-3">
@@ -327,6 +349,6 @@
   </div>
 
   <script src="questions.js?v=4.0"></script>
-  <script src="script.js?v=4.1"></script>
+  <script src="script.js?v=4.2"></script>
 </body>
 </html>
