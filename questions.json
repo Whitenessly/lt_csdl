@@ -346,8 +346,8 @@
     ],
     "chapterId": "ch3",
     "chapterName": "Chương 3: Phụ thuộc hàm & Dạng chuẩn",
-    "correctOptionId": "bdefd7cf-0d93-48e8-a731-3482f973aea1",
-    "explanation": "**Cách giải:**\n- Tập tất cả thuộc tính: $R = \\{A, B, C\\}$\n- Tìm các thuộc tính nguồn (chỉ xuất hiện vế trái hoặc không xuất hiện ở vế phải): đây là các thuộc tính bắt buộc phải có mặt trong mọi khóa.\n- Tính bao đóng và kiểm tra tính tối thiểu, ta được tập các khóa ứng viên là: **{A, B}**."
+    "correctOptionId": "d59211aa-755d-4d16-a8db-e7f190eb6a03",
+    "explanation": "**Cách giải:**\n- Tập tất cả thuộc tính: $R = \\{A, B, C\\}$\n- Tìm các thuộc tính nguồn (chỉ xuất hiện vế trái hoặc không xuất hiện ở vế phải): đây là các thuộc tính bắt buộc phải có mặt trong mọi khóa.\n- Tính bao đóng và kiểm tra tính tối thiểu, ta được tập các khóa ứng viên là: **{A, B}**.\n- ⚠️ **Lưu ý lỗi key DB-Lab:** Về mặt lý thuyết tập khóa ứng viên đầy đủ là **A, B** (vì A ↔ B và B → C nên cả A+ và B+ đều bằng ABC), tuy nhiên key gốc DB-Lab từng chấm nhầm là **A**."
   },
   {
     "id": "456ffa77-689f-4adb-93ad-1d1992a26238",
@@ -17741,8 +17741,8 @@
     ],
     "chapterId": "ch3",
     "chapterName": "Chương 3: Phụ thuộc hàm & Dạng chuẩn",
-    "correctOptionId": "1bede2e7-05e3-4d93-ac07-d048bd1f9475",
-    "explanation": "**Cách giải:**\n- Tập tất cả thuộc tính: $R = \\{A, B, C, D\\}$\n- Tìm các thuộc tính nguồn (chỉ xuất hiện vế trái hoặc không xuất hiện ở vế phải): đây là các thuộc tính bắt buộc phải có mặt trong mọi khóa.\n- Tính bao đóng và kiểm tra tính tối thiểu, ta được tập các khóa ứng viên là: **{A, D, B, C}**."
+    "correctOptionId": "14301e68-0771-44e3-b36c-1ca97ed9f73c",
+    "explanation": "**Cách giải:**\n- Tập tất cả thuộc tính: $R = \\{A, B, C, D\\}$\n- Tìm các thuộc tính nguồn (chỉ xuất hiện vế trái hoặc không xuất hiện ở vế phải): đây là các thuộc tính bắt buộc phải có mặt trong mọi khóa.\n- Tính bao đóng và kiểm tra tính tối thiểu, ta được tập các khóa ứng viên là: **{A, D, B, C}**.\n- ⚠️ **Lưu ý lỗi key DB-Lab:** Về mặt lý thuyết vì có vòng kín A→B→C→D→A nên cả 4 thuộc tính đơn **{A, B, C, D}** đều là khóa ứng viên, tuy nhiên key gốc DB-Lab từng chấm nhầm chỉ là **{A}**."
   },
   {
     "id": "e9fe2819-538f-4b4f-9fca-483a5ac3a118",
@@ -18336,8 +18336,8 @@
     ],
     "chapterId": "ch3",
     "chapterName": "Chương 3: Phụ thuộc hàm & Dạng chuẩn",
-    "correctOptionId": "493cdfd7-52f2-4543-a385-ed997da63850",
-    "explanation": "**Cách giải:**\n- Tập tất cả thuộc tính: $R = \\{A, B, C, D\\}$\n- Tìm các thuộc tính nguồn (chỉ xuất hiện vế trái hoặc không xuất hiện ở vế phải): đây là các thuộc tính bắt buộc phải có mặt trong mọi khóa.\n- Tính bao đóng và kiểm tra tính tối thiểu, ta được tập các khóa ứng viên là: **{A, D, B, C}**."
+    "correctOptionId": "61081eb4-31d7-4918-8e24-e3eaf739bcb3",
+    "explanation": "**Cách giải:**\n- Tập tất cả thuộc tính: $R = \\{A, B, C, D\\}$\n- Tìm các thuộc tính nguồn (chỉ xuất hiện vế trái hoặc không xuất hiện ở vế phải): đây là các thuộc tính bắt buộc phải có mặt trong mọi khóa.\n- Tính bao đóng và kiểm tra tính tối thiểu, ta được tập các khóa ứng viên là: **{A, D, B, C}**.\n- ⚠️ **Lưu ý lỗi key DB-Lab:** Về mặt lý thuyết vì có vòng kín A→B→C→D→A nên cả 4 thuộc tính đơn **{A, B, C, D}** đều là khóa ứng viên, tuy nhiên key gốc DB-Lab từng chấm nhầm chỉ là **{A}**."
   },
   {
     "id": "a36286d3-ffaf-451c-8a31-4bbaf5aeb908",
@@ -18371,8 +18371,8 @@
     ],
     "chapterId": "ch3",
     "chapterName": "Chương 3: Phụ thuộc hàm & Dạng chuẩn",
-    "correctOptionId": "59eb9b9a-a018-40f9-b808-fe2baaab6131",
-    "explanation": "**Cách giải:**\n- Tập tất cả thuộc tính: $R = \\{A, B, C, D\\}$\n- Tìm các thuộc tính nguồn (chỉ xuất hiện vế trái hoặc không xuất hiện ở vế phải): đây là các thuộc tính bắt buộc phải có mặt trong mọi khóa.\n- Tính bao đóng và kiểm tra tính tối thiểu, ta được tập các khóa ứng viên là: **{A, D, B, C}**."
+    "correctOptionId": "9f4258a1-973b-41a1-bec6-1ab41f0d7cf0",
+    "explanation": "**Cách giải:**\n- Tập tất cả thuộc tính: $R = \\{A, B, C, D\\}$\n- Tìm các thuộc tính nguồn (chỉ xuất hiện vế trái hoặc không xuất hiện ở vế phải): đây là các thuộc tính bắt buộc phải có mặt trong mọi khóa.\n- Tính bao đóng và kiểm tra tính tối thiểu, ta được tập các khóa ứng viên là: **{A, D, B, C}**.\n- ⚠️ **Lưu ý lỗi key DB-Lab:** Về mặt lý thuyết vì có vòng kín A→B→C→D→A nên cả 4 thuộc tính đơn **{A, B, C, D}** đều là khóa ứng viên, tuy nhiên key gốc DB-Lab từng chấm nhầm chỉ là **{A}**."
   },
   {
     "id": "24dd94dd-d3b8-4530-beeb-f6d5a71d0087",
