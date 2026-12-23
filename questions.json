@@ -9866,8 +9866,8 @@
     ],
     "chapterId": "ch3",
     "chapterName": "Chương 3: Phụ thuộc hàm & Dạng chuẩn",
-    "correctOptionId": "b5e62061-16c5-4008-beec-c73ce0e9c4bf",
-    "explanation": "**Giải thích chi tiết:**\n- Khóa ứng viên của quan hệ: **AD, AC, BD, BC**.\n- Quan hệ đạt chuẩn cao nhất là **3NF** (không đạt BCNF). Phụ thuộc hàm $\\{A\\} \\to \\{B\\}$ có vế trái không phải là siêu khóa, nhưng vế phải là thuộc tính khóa nên vẫn thỏa mãn chuẩn 3NF."
+    "correctOptionId": "98a94308-1e91-455c-8abf-3368a5bca501",
+    "explanation": "**Giải thích chi tiết:**\n- Khóa ứng viên của quan hệ: **AD, AC, BD, BC**.\n- Quan hệ đạt chuẩn cao nhất là **3NF** (không đạt BCNF). Phụ thuộc hàm $\\{A\\} \\to \\{B\\}$ có vế trái không phải là siêu khóa, nhưng vế phải là thuộc tính khóa nên vẫn thỏa mãn chuẩn 3NF.\n- ⚠️ **Lưu ý lỗi key DB-Lab:** Về mặt lý thuyết chuẩn là **3NF (không đạt BCNF)**, tuy nhiên key gốc trên hệ thống DB-Lab PTIT từng chấm nhầm câu này là **2NF** — cần lưu ý nếu gặp lại khi thi trên hệ thống trường."
   },
   {
     "id": "037be66b-f7dc-4c61-a355-6124a2776c0f",
@@ -17811,8 +17811,8 @@
     ],
     "chapterId": "ch3",
     "chapterName": "Chương 3: Phụ thuộc hàm & Dạng chuẩn",
-    "correctOptionId": "e107b6a9-587a-4b5c-9be6-d854c6b7f9bd",
-    "explanation": "**Giải thích chi tiết:**\n- Khóa ứng viên của quan hệ: **AB, BC**.\n- Quan hệ đạt chuẩn cao nhất là **3NF** (không đạt BCNF). Phụ thuộc hàm $\\{C\\} \\to \\{A\\}$ có vế trái không phải là siêu khóa, nhưng vế phải là thuộc tính khóa nên vẫn thỏa mãn chuẩn 3NF."
+    "correctOptionId": "616b3c5f-4f0f-4d55-89f4-2fb9216f56f5",
+    "explanation": "**Giải thích chi tiết:**\n- Khóa ứng viên của quan hệ: **AB, BC**.\n- Quan hệ đạt chuẩn cao nhất là **3NF** (không đạt BCNF). Phụ thuộc hàm $\\{C\\} \\to \\{A\\}$ có vế trái không phải là siêu khóa, nhưng vế phải là thuộc tính khóa nên vẫn thỏa mãn chuẩn 3NF.\n- ⚠️ **Lưu ý lỗi key DB-Lab:** Về mặt lý thuyết chuẩn là **3NF (không đạt BCNF)**, tuy nhiên key gốc trên hệ thống DB-Lab PTIT từng chấm nhầm câu này là **2NF** — cần lưu ý nếu gặp lại khi thi trên hệ thống trường."
   },
   {
     "id": "5cdb8fba-1ee6-4e50-a398-490228244543",
@@ -17916,8 +17916,8 @@
     ],
     "chapterId": "ch3",
     "chapterName": "Chương 3: Phụ thuộc hàm & Dạng chuẩn",
-    "correctOptionId": "d4fad42b-5096-4a9f-8261-4e8e85e39efd",
-    "explanation": "**Giải thích chi tiết:**\n- Khóa ứng viên của quan hệ: **AB, BC**.\n- Quan hệ đạt chuẩn cao nhất là **3NF** (không đạt BCNF). Phụ thuộc hàm $\\{C\\} \\to \\{A\\}$ có vế trái không phải là siêu khóa, nhưng vế phải là thuộc tính khóa nên vẫn thỏa mãn chuẩn 3NF."
+    "correctOptionId": "5a9fb7d0-e804-44c7-b7f1-f4c46f8d2d95",
+    "explanation": "**Giải thích chi tiết:**\n- Khóa ứng viên của quan hệ: **AB, BC**.\n- Quan hệ đạt chuẩn cao nhất là **3NF** (không đạt BCNF). Phụ thuộc hàm $\\{C\\} \\to \\{A\\}$ có vế trái không phải là siêu khóa, nhưng vế phải là thuộc tính khóa nên vẫn thỏa mãn chuẩn 3NF.\n- ⚠️ **Lưu ý lỗi key DB-Lab:** Về mặt lý thuyết chuẩn là **3NF (không đạt BCNF)**, tuy nhiên key gốc trên hệ thống DB-Lab PTIT từng chấm nhầm câu này là **2NF** — cần lưu ý nếu gặp lại khi thi trên hệ thống trường."
   },
   {
     "id": "7581c60d-0372-45f6-9126-b62d60876d90",
@@ -18056,8 +18056,8 @@
     ],
     "chapterId": "ch3",
     "chapterName": "Chương 3: Phụ thuộc hàm & Dạng chuẩn",
-    "correctOptionId": "405cca54-8bc2-42bd-84c1-a0b43b34cc9d",
-    "explanation": "**Giải thích chi tiết:**\n- Khóa ứng viên của quan hệ: **AB, BC**.\n- Quan hệ đạt chuẩn cao nhất là **3NF** (không đạt BCNF). Phụ thuộc hàm $\\{C\\} \\to \\{A\\}$ có vế trái không phải là siêu khóa, nhưng vế phải là thuộc tính khóa nên vẫn thỏa mãn chuẩn 3NF."
+    "correctOptionId": "3e1f9e48-d7cb-49ea-a3cc-eef834bef76d",
+    "explanation": "**Giải thích chi tiết:**\n- Khóa ứng viên của quan hệ: **AB, BC**.\n- Quan hệ đạt chuẩn cao nhất là **3NF** (không đạt BCNF). Phụ thuộc hàm $\\{C\\} \\to \\{A\\}$ có vế trái không phải là siêu khóa, nhưng vế phải là thuộc tính khóa nên vẫn thỏa mãn chuẩn 3NF.\n- ⚠️ **Lưu ý lỗi key DB-Lab:** Về mặt lý thuyết chuẩn là **3NF (không đạt BCNF)**, tuy nhiên key gốc trên hệ thống DB-Lab PTIT từng chấm nhầm câu này là **2NF** — cần lưu ý nếu gặp lại khi thi trên hệ thống trường."
   },
   {
     "id": "5e0ebd5d-888f-4f0a-aacf-d759e23149ef",
@@ -18476,8 +18476,8 @@
     ],
     "chapterId": "ch3",
     "chapterName": "Chương 3: Phụ thuộc hàm & Dạng chuẩn",
-    "correctOptionId": "31c30d80-d9cf-4042-b709-9cf1d5c34e60",
-    "explanation": "**Giải thích chi tiết:**\n- Khóa ứng viên của quan hệ: **AD, AB, AC**.\n- Quan hệ đạt chuẩn cao nhất là **3NF** (không đạt BCNF). Phụ thuộc hàm $\\{C\\} \\to \\{D\\}$ có vế trái không phải là siêu khóa, nhưng vế phải là thuộc tính khóa nên vẫn thỏa mãn chuẩn 3NF."
+    "correctOptionId": "ee0c3142-60d8-4357-8181-e133b1f0ff84",
+    "explanation": "**Giải thích chi tiết:**\n- Khóa ứng viên của quan hệ: **AD, AB, AC**.\n- Quan hệ đạt chuẩn cao nhất là **3NF** (không đạt BCNF). Phụ thuộc hàm $\\{C\\} \\to \\{D\\}$ có vế trái không phải là siêu khóa, nhưng vế phải là thuộc tính khóa nên vẫn thỏa mãn chuẩn 3NF.\n- ⚠️ **Lưu ý lỗi key DB-Lab:** Về mặt lý thuyết chuẩn là **3NF (không đạt BCNF)**, tuy nhiên key gốc trên hệ thống DB-Lab PTIT từng chấm nhầm câu này là **2NF** — cần lưu ý nếu gặp lại khi thi trên hệ thống trường."
   },
   {
     "id": "ac40921c-70f2-47b5-8217-2a1828b64964",
@@ -18616,8 +18616,8 @@
     ],
     "chapterId": "ch3",
     "chapterName": "Chương 3: Phụ thuộc hàm & Dạng chuẩn",
-    "correctOptionId": "3fb369fa-85db-4545-bc3a-6df3dc5b75dc",
-    "explanation": "**Giải thích chi tiết:**\n- Khóa ứng viên của quan hệ: **AD, AB, AC**.\n- Quan hệ đạt chuẩn cao nhất là **3NF** (không đạt BCNF). Phụ thuộc hàm $\\{C\\} \\to \\{D\\}$ có vế trái không phải là siêu khóa, nhưng vế phải là thuộc tính khóa nên vẫn thỏa mãn chuẩn 3NF."
+    "correctOptionId": "e0cc0fed-c6f3-4178-9b83-245c99d87fb3",
+    "explanation": "**Giải thích chi tiết:**\n- Khóa ứng viên của quan hệ: **AD, AB, AC**.\n- Quan hệ đạt chuẩn cao nhất là **3NF** (không đạt BCNF). Phụ thuộc hàm $\\{C\\} \\to \\{D\\}$ có vế trái không phải là siêu khóa, nhưng vế phải là thuộc tính khóa nên vẫn thỏa mãn chuẩn 3NF.\n- ⚠️ **Lưu ý lỗi key DB-Lab:** Về mặt lý thuyết chuẩn là **3NF (không đạt BCNF)**, tuy nhiên key gốc trên hệ thống DB-Lab PTIT từng chấm nhầm câu này là **2NF** — cần lưu ý nếu gặp lại khi thi trên hệ thống trường."
   },
   {
     "id": "f964085a-ab4d-4bec-b33d-a5fa0be7608d",

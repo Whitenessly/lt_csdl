@@ -1307,7 +1307,7 @@ function retryQuestion(questionId) {
 function formatExplanation(text) {
   if (!text) return 'Không có giải thích chi tiết.';
   return text
-    .replace(/^\s*\*\*Cách giải:\*\*\s*\n?/i, '')
+    .replace(/^\s*\*\*(?:Cách giải|Giải thích chi tiết):\*\*\s*\n?/i, '')
     .replace(/^\s*-\s*/, '<br>&bull; ')
     .replace(/\*\*(.*?)\*\*/g, '<strong class="font-semibold">$1</strong>')
     .replace(/\n\s*-\s*/g, '<br>&bull; ')
