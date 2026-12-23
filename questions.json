@@ -756,7 +756,7 @@
       {
         "id": "5c07497c-2d0f-4017-b036-f36b2e2ef717",
         "label": "C",
-        "content": "<p><img src=\"images/38c05398-d626-4189-a566-c9ebece73636_1765551287206_De_A.2.c..png\"></p>"
+        "content": "<p><img src=\"images/38c05398-d626-4189-a566-c9ebece73636_1765551287206_De_A.2.c.png\"></p>"
       },
       {
         "id": "3e437abc-84d8-4e80-b281-75e45a0b0a98",
@@ -12401,7 +12401,7 @@
       {
         "id": "a1e21f90-c9be-4d98-a35c-d33d6fc3bdcf",
         "label": "A",
-        "content": "<p>INSURANCE_COMPANY(CompID PK, Name);</p><p>ASSET(AssetID PK, Value, Type, CompID FK→INSURANCE_COMPANY(CompID) NOT NULL);</p><p>VEHICLE(AssetID-V PK/FK→ASSET, PlateNo);</p><p>BUILDING(AssetID-B PK/FK→ASSET, Address)</p><p><img src=\"images/f7a44c6d-900f-4d77-a45a-f03e18d0b864_1774275043923_svg2.svg\"><img src=\"images/f7a44c6d-900f-4d77-a45a-f03e18d0b864_1774275255620_svg4.svg\"><img src=\"images/f7a44c6d-900f-4d77-a45a-f03e18d0b864_1774275070604_svg2.svg\"></p>"
+        "content": "<p>INSURANCE_COMPANY(CompID PK, Name);</p><p>ASSET(AssetID PK, Value, Type, CompID FK→INSURANCE_COMPANY(CompID) NOT NULL);</p><p>VEHICLE(AssetID-V PK/FK→ASSET, PlateNo);</p><p>BUILDING(AssetID-B PK/FK→ASSET, Address)</p>"
       },
       {
         "id": "d9e5d6b1-2282-467e-9d24-6c85b49e76f0",
@@ -14041,7 +14041,7 @@
     "displayOrder": 403,
     "difficulty": "Easy",
     "type": "singleChoice",
-    "content": "<p>Cho hình ERD mô tả mối quan hệ sau: https://i.imgur.com/9F5yZ1r.png – Hỏi đây là loại mối quan hệ nào? (Mỗi nhân viên có thể tham gia nhiều dự án, mỗi dự án có nhiều nhân viên)</p>",
+    "content": "<p>Cho hình ERD mô tả mối quan hệ sau (Mỗi nhân viên có thể tham gia nhiều dự án, mỗi dự án có nhiều nhân viên):</p><p><img src=\"images/b7d7ea1c-8d98-4d8b-b5d2-0fb692b7a940_1763224165868_INT1313_S5_267696.png\"></p><p>Hỏi đây là loại mối quan hệ nào?</p>",
     "options": [
       {
         "id": "50ccfdf7-3019-46b7-9daf-6f7c716ae9a9",
@@ -14426,7 +14426,7 @@
     "displayOrder": 414,
     "difficulty": "Easy",
     "type": "singleChoice",
-    "content": "<p>Cho hình ERD mô tả mối quan hệ sau: https://i.imgur.com/9F5yZ1r.png – Hỏi đây là loại mối quan hệ nào? (Mỗi nhân viên có thể tham gia nhiều dự án, mỗi dự án có nhiều nhân viên)</p>",
+    "content": "<p>Cho hình ERD mô tả mối quan hệ sau (Mỗi nhân viên có thể tham gia nhiều dự án, mỗi dự án có nhiều nhân viên):</p><p><img src=\"images/b7d7ea1c-8d98-4d8b-b5d2-0fb692b7a940_1763224165868_INT1313_S5_267696.png\"></p><p>Hỏi đây là loại mối quan hệ nào?</p>",
     "options": [
       {
         "id": "7096f60a-12ca-4c2b-8046-5f12c53c78a8",
@@ -19431,7 +19431,7 @@
     "displayOrder": 557,
     "difficulty": "Easy",
     "type": "singleChoice",
-    "content": "<p>ERD (ảnh): NhanVien(N) — thamGia — DuAn(N), quan hệ N–N có thuộc tính VaiTro. Xem hình: https://i.imgur.com/9F5yZ1r.png. Chọn lược đồ đúng.</p>",
+    "content": "<p>ERD: NhanVien(N) — thamGia — DuAn(N), quan hệ N–N có thuộc tính VaiTro. Chọn lược đồ đúng:</p><p><img src=\"images/b7d7ea1c-8d98-4d8b-b5d2-0fb692b7a940_1763224165868_INT1313_S5_267696.png\"></p>",
     "options": [
       {
         "id": "412478c9-0157-4c0a-a42a-83299ccf4473",
@@ -19501,7 +19501,7 @@
     "displayOrder": 559,
     "difficulty": "Easy",
     "type": "singleChoice",
-    "content": "<p>ERD (ảnh): NhanVien(N) — thamGia — DuAn(N), quan hệ N–N có thuộc tính VaiTro. Xem hình: https://i.imgur.com/9F5yZ1r.png. Chọn lược đồ đúng.</p>",
+    "content": "<p>ERD: NhanVien(N) — thamGia — DuAn(N), quan hệ N–N có thuộc tính VaiTro. Chọn lược đồ đúng:</p><p><img src=\"images/b7d7ea1c-8d98-4d8b-b5d2-0fb692b7a940_1763224165868_INT1313_S5_267696.png\"></p>",
     "options": [
       {
         "id": "bd02c120-a764-426e-821d-763acb4a8c4e",
