@@ -1333,13 +1333,21 @@ function renderMathInScope(rootEl) {
   });
 }
 
-// Bọc ảnh bên trong đáp án với nút "Phóng to" để xem ERD không bị chọn nhầm đáp án
+// Làm gọn ảnh bên trong đáp án (chỉ thêm loading="lazy"; nút phóng to đặt ở cột trái dưới A/B/C/D để không che ảnh)
+function extractOptionImages(htmlStr) {
+  if (!htmlStr || !htmlStr.includes('<img')) return [];
+  const srcs = [];
+  const imgRegex = /<img[^>]*src="([^"]+)"[^>]*>/gi;
+  let match;
+  while ((match = imgRegex.exec(htmlStr)) !== null) {
+    srcs.push(match[1]);
+  }
+  return srcs;
+}
+
 function enhanceOptionContentHtml(htmlStr) {
   if (!htmlStr || !htmlStr.includes('<img')) return htmlStr;
-  return htmlStr.replace(/<img([^>]*src="([^"]+)"[^>]*)>/gi, (match, attrs, src) => {
-    const withLazy = attrs.includes('loading=') ? attrs : `${attrs} loading="lazy"`;
-    return `<span class="option-img-wrap"><img${withLazy}><button type="button" class="img-zoom-btn" data-img-src="${src}" title="Phóng to hình ảnh"><svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/></svg>Phóng to</button></span>`;
-  });
+  return htmlStr.replace(/<img(?![^>]*loading=)/gi, '<img loading="lazy" ');
 }
 
 function enhanceQuestionContentHtml(htmlStr) {
@@ -1585,11 +1593,29 @@ function createQuestionCardHtml(q, displayIdx) {
 
     const disabledAttr = isAnswered ? 'style="cursor: default;"' : '';
     const optHtml = enhanceOptionContentHtml(opt.content);
+    const optImgSrcs = extractOptionImages(opt.content);
+    const zoomButtonsHtml = optImgSrcs.map((src, imgIdx) => `
+      <button
+        type="button"
+        class="img-zoom-btn"
+        data-img-src="${src}"
+        onclick="event.stopPropagation(); openLightbox(this.getAttribute('data-img-src'))"
+        title="Phóng to ảnh${optImgSrcs.length > 1 ? ` #${imgIdx + 1}` : ''}"
+        aria-label="Phóng to ảnh đáp án ${letter}"
+      >
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7"/>
+        </svg>
+      </button>
+    `).join('');
 
     return `
       <div class="${optionClass} mb-2.5" ${disabledAttr} onclick="selectOption('${q.id}', '${opt.id}')">
-        <div class="option-letter w-7 h-7 rounded-full border flex items-center justify-center font-bold text-xs mr-3 shrink-0 ${isThisSelected ? 'bg-blue-600 text-white border-blue-600' : 'bg-blue-600/10 dark:bg-blue-950/60 border-blue-600/25 dark:border-blue-800 text-blue-800 dark:text-blue-200'}">
-          ${letter}
+        <div class="option-left-col flex flex-col items-center gap-1.5 mr-3 shrink-0">
+          <div class="option-letter w-7 h-7 rounded-full border flex items-center justify-center font-bold text-xs ${isThisSelected ? 'bg-blue-600 text-white border-blue-600' : 'bg-blue-600/10 dark:bg-blue-950/60 border-blue-600/25 dark:border-blue-800 text-blue-800 dark:text-blue-200'}">
+            ${letter}
+          </div>
+          ${zoomButtonsHtml}
         </div>
         <div class="option-text flex-1 text-slate-800 dark:text-slate-200 text-sm md:text-base leading-relaxed">
           ${optHtml}
